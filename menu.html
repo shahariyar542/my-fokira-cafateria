@@ -3,18 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>menu item</title>
+    <title>Cafeteria Menu</title>
+    <style>
+        /* বেসিক রিসেট */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* হেডার ডিজাইন */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #e67e22; /* কমলার মতো রঙ */
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        /* কন্টেইনার */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: #2c3e50;
+            border-bottom: 3px solid #e67e22;
+            display: inline-block;
+        }
+
+        /* মেনু গ্রিড (কার্ড লেআউট) */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* মেনু আইটেম কার্ড */
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px); /* মাউস নিলে একটু উপরে উঠবে */
+        }
+
+        /* ছবির স্টাইল */
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover; /* ছবি চ্যাপ্টা হবে না */
+            background-color: #ddd; /* ছবি না থাকলে এই রঙ দেখাবে */
+        }
+
+        .menu-content {
+            padding: 20px;
+        }
+
+        .menu-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .menu-content p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .order-btn {
+            padding: 8px 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: #e67e22;
+        }
+
+        /* ফুটার */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 40px;
+        }
+
+    </style>
 </head>
 <body>
-    <h>ITEM </h>
-    <img width="50" src="images/IMG-20250317-WA0015.jpg">
-    <br>
-    <h>ITEM </h>
-    <img width="50" src="images/IMG-20250317-WA0015.jpg">
-    <br>
-    <h>ITEM </h>
-    <img width="50" src="images/IMG-20250317-WA0015.jpg">
-    
-    
+
+    <header>
+        <h1>Delicious Bites Cafe</h1>
+        <p>সেরা স্বাদ, সেরা পরিবেশ</p>
+    </header>
+
+    <div class="container">
+        <div style="text-align: center;">
+            <h2 class="section-title">কফি ও পানীয়</h2>
+        </div>
+        
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200" alt="Cappuccino" class="menu-img">
+                <div class="menu-content">
+                    <h3>ক্যাপুচিনো</h3>
+                    <p>ঘন দুধের ফেনা সহ ইতালিয়ান স্টাইলের গরম কফি।</p>
+                    <div class="price-row">
+                        <span class="price">১৫০ ৳</span>
+                        <button class="order-btn">অর্ডার করুন</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200" alt="Cold Coffee" class="menu-img">
+                <div class="menu-content">
+                    <h3>কোল্ড কফি</h3>
+                    <p>ভ্যানিলা আইসক্রিম টপিংস সহ ঠান্ডা রিফ্রেশিং কফি।</p>
+                    <div class="price-row">
+                        <span class="price">১৮০ ৳</span>
+                        <button class="order-btn">অর্ডার করুন</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200" alt="Lemonade" class="menu-img">
+                <div class="menu-content">
+                    <h3>লেমনেড</h3>
+                    <p>তাজা লেবু এবং পুদিনা পাতা দিয়ে তৈরি শরবত।</p>
+                    <div class="price-row">
+                        <span class="price">৮০ ৳</span>
+                        <button class="order-btn">অর্ডার করুন</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br><br>
+
+        <div style="text-align: center;">
+            <h2 class="section-title">স্ন্যাকস ও বার্গার</h2>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200" alt="Chicken Burger" class="menu-img">
+                <div class="menu-content">
+                    <h3>চিকেন বার্গার</h3>
+                    <p>স্পাইসি সস এবং চিজ সহ গ্রিলড চিকেন বার্গার।</p>
+                    <div class="price-row">
+                        <span class="price">২২০ ৳</span>
+                        <button class="order-btn">অর্ডার করুন</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200" alt="Pasta" class="menu-img">
+                <div class="menu-content">
+                    <h3>ওভেন বেকড পাস্তা</h3>
+                    <p>প্রচুর চিজ এবং চিকেন সহ ইতালিয়ান পাস্তা।</p>
+                    <div class="price-row">
+                        <span class="price">২৫০ ৳</span>
+                        <button class="order-btn">অর্ডার করুন</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; ২০২৬ Delicious Bites Cafe | সকল অধিকার সংরক্ষিত</p>
+    </footer>
+
 </body>
 </html>
